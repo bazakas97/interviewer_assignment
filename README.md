@@ -129,6 +129,7 @@ az webapp create --resource-group interview-assignment-rg --plan interview-plan 
 - `DJANGO_API_USERNAME`
 - `DJANGO_API_PASSWORD`
 - Postgres variables (`POSTGRES_*`) if using managed PostgreSQL
+  - for Azure PostgreSQL set `POSTGRES_SSLMODE=require`
 
 4. Set startup command if needed:
 

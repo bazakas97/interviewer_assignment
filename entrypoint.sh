@@ -13,6 +13,7 @@ port = int(os.environ.get("POSTGRES_PORT", "5432"))
 user = os.environ.get("POSTGRES_USER", "postgres")
 password = os.environ.get("POSTGRES_PASSWORD", "postgres")
 dbname = os.environ.get("POSTGRES_DB", "postgres")
+sslmode = os.environ.get("POSTGRES_SSLMODE", "prefer")
 
 for attempt in range(1, 31):
     try:
@@ -23,6 +24,7 @@ for attempt in range(1, 31):
             password=password,
             dbname=dbname,
             connect_timeout=3,
+            sslmode=sslmode,
         )
         conn.close()
         print("PostgreSQL is ready.")

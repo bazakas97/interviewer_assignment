@@ -35,6 +35,11 @@ Edit `.env` and set:
 - `DJANGO_API_USERNAME`
 - `DJANGO_API_PASSWORD`
 
+If running without Docker/PostgreSQL, set:
+
+- `DJANGO_USE_SQLITE=true`
+- `POSTGRES_DB=` (empty)
+
 ### 2) Start app + DB
 
 ```bash

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+
+# Virtual envs
+.venv/
+venv/
+
+# Django
+*.sqlite3
+/staticfiles/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

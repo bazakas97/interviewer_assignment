@@ -1,0 +1,6 @@
+Django==5.2.11
+djangorestframework==3.16.1
+openai==2.24.0
+psycopg[binary]==3.3.3
+python-dotenv==1.2.2
+gunicorn==25.1.0

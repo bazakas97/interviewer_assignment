@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board Insight Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f6f0dd;
+      --bg-b: #d9ece4;
+      --panel: #fffef6;
+      --ink: #1f2f2d;
+      --muted: #5f6f6d;
+      --teal: #0f766e;
+      --amber: #b6652a;
+      --stroke: #d7ded8;
+      --shadow: 0 14px 36px rgba(23, 43, 40, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(182, 101, 42, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 10%, rgba(15, 118, 110, 0.22), transparent 34%),
+        linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      min-height: 100vh;
+      padding: 30px 18px 44px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      animation: rise .55s ease-out both;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .title {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      font-weight: 600;
+      color: var(--teal);
+      background: #ebf7f5;
+      white-space: nowrap;
+    }
+
+    .metrics {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metric {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+      animation: rise .55s ease-out both;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0;
+    }
+
+    .metric .value {
+      margin: 8px 0 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a2928;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .focus {
+      border-left: 6px solid var(--amber);
+      background: #fff9f2;
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 1.55;
+    }
+
+    .focus strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.06rem;
+      letter-spacing: -0.01em;
+    }
+
+    .themes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .theme-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .theme-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #2b3d3b;
+      font-size: 0.95rem;
+      text-transform: capitalize;
+    }
+
+    .theme-bar {
+      height: 11px;
+      background: #e3ebe8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .theme-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #1d9d8e);
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .action {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .action p {
+      margin: 0 0 10px;
+      line-height: 1.45;
+      color: #243533;
+      font-size: .95rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid #c8d8d4;
+      padding: 5px 10px;
+      font-size: .8rem;
+      color: #33514e;
+      background: #f2faf8;
+    }
+
+    .foot {
+      color: #4e6664;
+      font-size: .88rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        flex-direction: column;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    {% if not has_data %}
+      <section class="panel">
+        <h1 class="title">Board Insight Dashboard</h1>
+        <p class="subtitle">No analysis snapshot is available yet. Run <code>python manage.py run_assignment_pipeline</code> first.</p>
+      </section>
+    {% else %}
+      <section class="panel hero">
+        <div>
+          <h1 class="title">Board Insight Dashboard</h1>
+          <p class="subtitle">
+            Structured recommendation generated from {{ snapshot.conversations_analyzed }} simulated interviews.
+          </p>
+        </div>
+        <div class="badge">{{ snapshot.created_at|date:"Y-m-d H:i" }} UTC</div>
+      </section>
+
+      <section class="panel metrics">
+        <article class="metric" style="animation-delay:.08s;">
+          <p class="label">Conversations analyzed</p>
+          <p class="value">{{ snapshot.conversations_analyzed }}</p>
+        </article>
+        <article class="metric" style="animation-delay:.14s;">
+          <p class="label">Dominant theme</p>
+          <p class="value">{{ snapshot.most_common_theme|title }}</p>
+        </article>
+        <article class="metric" style="animation-delay:.2s;">
+          <p class="label">Theme share</p>
+          <p class="value">{{ theme_share_percent }}%</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Most Important Board Action</h2>
+        <div class="focus">
+          <p><strong>{{ snapshot.recommendation }}</strong></p>
+          <p>{{ snapshot.supporting_rationale }}</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Theme Distribution</h2>
+        <div class="themes">
+          {% for theme in top_themes %}
+            <div class="theme-row">
+              <div class="theme-label">
+                <span>{{ theme.theme }}</span>
+                <span>{{ theme.count }}</span>
+              </div>
+              <div class="theme-bar">
+                <div
+                  class="theme-fill"
+                  style="width: {% widthratio theme.count top_themes.0.count 100 %}%"
+                ></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Top Candidate Actions</h2>
+        <div class="actions">
+          {% for action in top_actions %}
+            <article class="action">
+              <p>{{ action.label }}</p>
+              <div class="chips">
+                <span class="chip">Theme: {{ action.theme }}</span>
+                <span class="chip">Urgency: {{ action.avg_urgency }}/10</span>
+                <span class="chip">Score: {{ action.weighted_score }}</span>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel foot">
+        API endpoint: <code>/api/v1/board-recommendation/</code>
+      </section>
+    {% endif %}
+  </div>
+</body>
+</html>

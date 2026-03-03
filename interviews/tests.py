@@ -10,6 +10,7 @@ from interviews.models import AnalysisSnapshot
 class BoardRecommendationAPITests(APITestCase):
     def setUp(self):
         self.url = reverse("board-recommendation")
+        self.dashboard_url = reverse("board-dashboard")
         self.username = "api_user"
         self.password = "api_password"
         get_user_model().objects.create_user(
@@ -40,3 +41,19 @@ class BoardRecommendationAPITests(APITestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn("most_important_thing", response.json())
+
+    def test_dashboard_requires_authentication(self):
+        response = self.client.get(self.dashboard_url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_dashboard_renders_with_authentication(self):
+        token = base64.b64encode(
+            f"{self.username}:{self.password}".encode("utf-8")
+        ).decode("utf-8")
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Basic {token}"
+        )
+        response = self.client.get(self.dashboard_url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Board Insight Dashboard", response.content.decode("utf-8"))

@@ -79,6 +79,16 @@ curl http://localhost:8000/api/v1/health/
   - `conversations_analyzed`
   - `details`
 
+## Bonus Frontend (Board Dashboard)
+
+- URL: `GET /api/v1/board-dashboard/`
+- Auth: HTTP Basic Auth (`username/password`)
+- Shows:
+  - executive recommendation
+  - theme distribution
+  - top candidate actions
+  - board-oriented visual summary
+
 ## Useful Commands
 
 ### Create/update API user

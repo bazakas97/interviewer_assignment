@@ -206,6 +206,114 @@
       font-size: .88rem;
     }
 
+    .columns {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.15fr .85fr;
+    }
+
+    .priority-card {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .priority-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: .76rem;
+      border: 1px solid #d3dcd9;
+      background: #f5f9f8;
+      font-weight: 700;
+      color: #3e5452;
+    }
+
+    .priority-title {
+      margin: 0;
+      font-size: .98rem;
+      font-weight: 600;
+      color: #1b2e2b;
+      line-height: 1.42;
+    }
+
+    .mini {
+      color: #4f6664;
+      font-size: .88rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .tension-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tension-card {
+      border: 1px solid #e2d8c5;
+      border-radius: 14px;
+      background: #fff8ee;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .tension-title {
+      margin: 0;
+      font-size: .98rem;
+      font-weight: 700;
+      color: #5f3f1f;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .milestone {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 14px;
+    }
+
+    .milestone h4 {
+      margin: 0 0 10px;
+      font-size: .95rem;
+      color: #18413d;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .milestone ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #2f4946;
+      display: grid;
+      gap: 6px;
+      font-size: .9rem;
+      line-height: 1.36;
+    }
+
+    .summary {
+      border: 1px solid #d4ddd8;
+      border-radius: 14px;
+      background: #f8fbfa;
+      padding: 14px;
+      color: #2f4946;
+      line-height: 1.5;
+    }
+
     @keyframes rise {
       from {
         opacity: 0;
@@ -227,6 +335,14 @@
       }
 
       .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
         grid-template-columns: 1fr;
       }
 
@@ -313,8 +429,84 @@
         </div>
       </section>
 
+      <section class="panel">
+        <h2 class="section-title">Top 3 Board Priorities</h2>
+        <div class="columns">
+          <div class="actions" style="grid-template-columns: 1fr;">
+            {% for p in top_priorities %}
+              <article class="priority-card">
+                <div class="priority-head">
+                  <span class="rank">Priority {{ p.rank }}</span>
+                  <span class="chip">{{ p.theme }}</span>
+                  <span class="chip">Confidence {{ p.confidence }}</span>
+                </div>
+                <p class="priority-title">{{ p.title }}</p>
+                <p class="mini">{{ p.why_now }}</p>
+                <div class="chips">
+                  <span class="chip">Owner: {{ p.owner }}</span>
+                  <span class="chip">Metric: {{ p.success_metric }}</span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="summary">
+            <strong>Executive Summary</strong>
+            <p>{{ board_report.executive_summary }}</p>
+            <p><strong>Overall confidence:</strong> {{ board_report.confidence_overall }}</p>
+            <p><strong>Insight mode:</strong> {{ board_report.generation_mode }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Organizational Tensions</h2>
+        <div class="tension-list">
+          {% for t in tensions %}
+            <article class="tension-card">
+              <p class="tension-title">{{ t.title }}</p>
+              <p class="mini"><strong>Between:</strong> {{ t.between|join:", " }}</p>
+              <p class="mini"><strong>Impact:</strong> {{ t.impact }}</p>
+              <p class="mini"><strong>Board move:</strong> {{ t.board_move }}</p>
+              <p class="mini"><strong>Confidence:</strong> {{ t.confidence }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">30/60/90 Day Plan</h2>
+        <div class="timeline">
+          <article class="milestone">
+            <h4>30 Days</h4>
+            <ul>
+              {% for item in plan_30_60_90.30_days %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+          <article class="milestone">
+            <h4>60 Days</h4>
+            <ul>
+              {% for item in plan_30_60_90.60_days %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+          <article class="milestone">
+            <h4>90 Days</h4>
+            <ul>
+              {% for item in plan_30_60_90.90_days %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <section class="panel foot">
         API endpoint: <code>/api/v1/board-recommendation/</code>
+        <br>
+        Insights endpoint: <code>/api/v1/board-report/</code>
       </section>
     {% endif %}
   </div>

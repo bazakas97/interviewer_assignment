@@ -79,6 +79,18 @@ curl http://localhost:8000/api/v1/health/
   - `conversations_analyzed`
   - `details`
 
+## Advanced Insights API
+
+- URL: `GET /api/v1/board-report/`
+- Auth: HTTP Basic Auth (`username/password`)
+- Response includes:
+  - `executive_summary`
+  - `top_3_priorities`
+  - `tensions`
+  - `plan_30_60_90`
+  - `confidence_overall`
+  - `generation_mode` (`llm_enriched` or `deterministic`)
+
 ## Bonus Frontend (Board Dashboard)
 
 - URL: `GET /api/v1/board-dashboard/`

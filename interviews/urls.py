@@ -1,6 +1,13 @@
 from django.urls import path
 
-from .views import BoardDashboardView, BoardRecommendationView, BoardReportView, HealthView
+from .views import (
+    BoardDashboardView,
+    BoardHistoryView,
+    BoardRecommendationView,
+    BoardReportView,
+    HealthView,
+    RunAnalysisView,
+)
 
 urlpatterns = [
     path("health/", HealthView.as_view(), name="health"),
@@ -18,5 +25,15 @@ urlpatterns = [
         "board-report/",
         BoardReportView.as_view(),
         name="board-report",
+    ),
+    path(
+        "board-history/",
+        BoardHistoryView.as_view(),
+        name="board-history",
+    ),
+    path(
+        "admin/run-analysis/",
+        RunAnalysisView.as_view(),
+        name="run-analysis",
     ),
 ]

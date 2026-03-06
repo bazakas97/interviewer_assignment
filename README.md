@@ -72,6 +72,9 @@ curl http://localhost:8000/api/v1/health/
 
 - URL: `GET /api/v1/board-recommendation/`
 - Auth: HTTP Basic Auth (`username/password`)
+- Optional filters:
+  - `?department=<department_name>`
+  - `?theme=<canonical_theme>`
 - Response includes:
   - `most_important_thing`
   - `supporting_rationale`
@@ -83,6 +86,9 @@ curl http://localhost:8000/api/v1/health/
 
 - URL: `GET /api/v1/board-report/`
 - Auth: HTTP Basic Auth (`username/password`)
+- Optional filters:
+  - `?department=<department_name>`
+  - `?theme=<canonical_theme>`
 - Response includes:
   - `executive_summary`
   - `top_3_priorities`
@@ -91,6 +97,23 @@ curl http://localhost:8000/api/v1/health/
   - `confidence_overall`
   - `generation_mode` (`llm_enriched` or `deterministic`)
 
+## Snapshot History API
+
+- URL: `GET /api/v1/board-history/`
+- Auth: HTTP Basic Auth (`username/password`)
+- Response includes:
+  - recent snapshots with mode/confidence/theme
+  - trend comparison between latest and previous snapshot
+
+## Manual Refresh API
+
+- URL: `POST /api/v1/admin/run-analysis/`
+- Auth: HTTP Basic Auth (`username/password`)
+- Body (optional):
+  - `limit` (default `100`)
+  - `no_llm_insights` (`true/false`)
+  - `insight_model` (optional model override)
+
 ## Bonus Frontend (Board Dashboard)
 
 - URL: `GET /api/v1/board-dashboard/`
@@ -98,6 +121,9 @@ curl http://localhost:8000/api/v1/health/
 - Shows:
   - executive recommendation
   - theme distribution
+  - pie-chart view of theme share
+  - filter controls (department/theme)
+  - snapshot history and trend compare
   - top candidate actions
   - board-oriented visual summary
 

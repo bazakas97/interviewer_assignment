@@ -83,6 +83,91 @@
       white-space: nowrap;
     }
 
+    .scope {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid #cce0db;
+      background: #f4fbf9;
+      color: #1f5d56;
+      font-size: .82rem;
+      padding: 6px 12px;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: grid;
+      gap: 10px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: .84rem;
+      color: #48615e;
+      font-weight: 600;
+    }
+
+    .field select {
+      height: 38px;
+      border: 1px solid #c8d6d2;
+      border-radius: 10px;
+      padding: 0 10px;
+      font-size: .92rem;
+      color: #284240;
+      background: #fff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      padding: 0 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .btn.primary {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .btn.secondary {
+      background: #f6f8f7;
+      color: #2c4643;
+      border-color: #d4dfdc;
+    }
+
+    .filter-note {
+      color: #4f6866;
+      font-size: .85rem;
+      margin: 0;
+    }
+
     .metrics {
       display: grid;
       gap: 12px;
@@ -164,6 +249,65 @@
       height: 100%;
       background: linear-gradient(90deg, var(--teal), #1d9d8e);
       border-radius: 999px;
+    }
+
+    .pie-layout {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .pie-wrap {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .pie {
+      width: 210px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--pie, conic-gradient(#e3ebe8 0% 100%));
+      position: relative;
+      border: 1px solid #d6e0dc;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+    }
+
+    .pie::after {
+      content: "";
+      position: absolute;
+      inset: 28%;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 1px solid #d8e1dd;
+    }
+
+    .legend {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .legend li {
+      display: grid;
+      grid-template-columns: 12px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      color: #2f4946;
+      font-size: .88rem;
+      text-transform: capitalize;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(17, 24, 39, .1);
     }
 
     .actions {
@@ -314,6 +458,64 @@
       line-height: 1.5;
     }
 
+    .trend {
+      border: 1px solid #d8e1dd;
+      border-radius: 12px;
+      background: #f6faf9;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .trend-item {
+      border: 1px solid #cfe0db;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: .82rem;
+      color: #2f4d48;
+      background: #ffffff;
+      font-weight: 600;
+    }
+
+    .history-table-wrap {
+      overflow: auto;
+      border: 1px solid #dae3df;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf2ef;
+      text-align: left;
+      font-size: .86rem;
+      color: #2d4543;
+      vertical-align: top;
+    }
+
+    .history-table th {
+      background: #f5faf8;
+      color: #35534f;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 700;
+    }
+
+    .history-table tr.is-latest td {
+      background: #f9fffc;
+    }
+
     @keyframes rise {
       from {
         opacity: 0;
@@ -346,6 +548,14 @@
         grid-template-columns: 1fr;
       }
 
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pie-layout {
+        grid-template-columns: 1fr;
+      }
+
       .title {
         font-size: 1.65rem;
       }
@@ -357,7 +567,7 @@
     {% if not has_data %}
       <section class="panel">
         <h1 class="title">Board Insight Dashboard</h1>
-        <p class="subtitle">No analysis snapshot is available yet. Run <code>python manage.py run_assignment_pipeline</code> first.</p>
+        <p class="subtitle">{{ message|default:"No analysis snapshot is available yet. Run `python manage.py run_assignment_pipeline` first." }}</p>
       </section>
     {% else %}
       <section class="panel hero">
@@ -366,8 +576,44 @@
           <p class="subtitle">
             Structured recommendation generated from {{ snapshot.conversations_analyzed }} simulated interviews.
           </p>
+          <div class="scope">{{ data_scope }}</div>
         </div>
         <div class="badge">{{ snapshot.created_at|date:"Y-m-d H:i" }} UTC</div>
+      </section>
+
+      <section class="panel filters">
+        <h2 class="section-title">Interactive Filters</h2>
+        <form method="get" class="filter-grid">
+          <div class="field">
+            <label for="department">Department</label>
+            <select id="department" name="department">
+              <option value="">All departments</option>
+              {% for department in department_options %}
+                <option value="{{ department }}" {% if department == selected_department %}selected{% endif %}>{{ department }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="theme">Theme</label>
+            <select id="theme" name="theme">
+              <option value="">All themes</option>
+              {% for theme in theme_options %}
+                <option value="{{ theme }}" {% if theme == selected_theme %}selected{% endif %}>{{ theme|title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Apply</button>
+            <a class="btn secondary" href="{% url 'board-dashboard' %}">Reset</a>
+          </div>
+        </form>
+        <p class="filter-note">
+          {% if filters_active %}
+            Filtered preview is running deterministic aggregation for the selected slice.
+          {% else %}
+            Tip: use filters to inspect departmental differences without replacing persisted snapshots.
+          {% endif %}
+        </p>
       </section>
 
       <section class="panel metrics">
@@ -395,21 +641,35 @@
 
       <section class="panel">
         <h2 class="section-title">Theme Distribution</h2>
-        <div class="themes">
-          {% for theme in top_themes %}
-            <div class="theme-row">
-              <div class="theme-label">
-                <span>{{ theme.theme }}</span>
-                <span>{{ theme.count }}</span>
+        <div class="pie-layout">
+          <div class="themes">
+            {% for theme in top_themes %}
+              <div class="theme-row">
+                <div class="theme-label">
+                  <span>{{ theme.theme }}</span>
+                  <span>{{ theme.count }}</span>
+                </div>
+                <div class="theme-bar">
+                  <div
+                    class="theme-fill"
+                    style="width: {% widthratio theme.count snapshot.conversations_analyzed 100 %}%"
+                  ></div>
+                </div>
               </div>
-              <div class="theme-bar">
-                <div
-                  class="theme-fill"
-                  style="width: {% widthratio theme.count top_themes.0.count 100 %}%"
-                ></div>
-              </div>
-            </div>
-          {% endfor %}
+            {% endfor %}
+          </div>
+          <div class="pie-wrap">
+            <div class="pie" style="--pie: {{ theme_pie_gradient }};"></div>
+            <ul class="legend">
+              {% for segment in theme_pie_segments %}
+                <li>
+                  <span class="swatch" style="background: {{ segment.color }};"></span>
+                  <span>{{ segment.theme }}</span>
+                  <strong>{{ segment.percent }}%</strong>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -503,10 +763,55 @@
         </div>
       </section>
 
+      <section class="panel">
+        <h2 class="section-title">Snapshot History And Comparison</h2>
+        {% if trend %}
+          <div class="trend">
+            <span class="trend-item">Latest #{{ trend.latest_id }}</span>
+            <span class="trend-item">Previous #{{ trend.previous_id }}</span>
+            <span class="trend-item">Theme changed: {{ trend.theme_changed }}</span>
+            <span class="trend-item">Mode changed: {{ trend.mode_changed }}</span>
+            {% if trend.confidence_delta is not None %}
+              <span class="trend-item">Confidence delta: {{ trend.confidence_delta }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Snapshot</th>
+                <th>Generated At</th>
+                <th>Theme</th>
+                <th>Mode</th>
+                <th>Confidence</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in history %}
+                <tr {% if forloop.first %}class="is-latest"{% endif %}>
+                  <td>#{{ item.id }}</td>
+                  <td>{{ item.created_at|date:"Y-m-d H:i" }} UTC</td>
+                  <td>{{ item.most_common_theme|title }}</td>
+                  <td>{{ item.mode }}</td>
+                  <td>{{ item.confidence }}</td>
+                  <td>{{ item.recommendation_short }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="panel foot">
         API endpoint: <code>/api/v1/board-recommendation/</code>
         <br>
         Insights endpoint: <code>/api/v1/board-report/</code>
+        <br>
+        History endpoint: <code>/api/v1/board-history/</code>
+        <br>
+        Manual refresh endpoint: <code>POST /api/v1/admin/run-analysis/</code>
       </section>
     {% endif %}
   </div>
